@@ -1,0 +1,1729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#14110f" />
+  <title>The Last Guest at Ashcombe Hall</title>
+  <style>
+    :root {
+      --bg: #120f0d;
+      --bg-soft: #1e1814;
+      --card: #28201b;
+      --card-2: #332923;
+      --ink: #f7efe2;
+      --muted: #cab8a2;
+      --accent: #e0a443;
+      --accent-soft: rgba(224, 164, 67, 0.16);
+      --accent-2: #4ea89b;
+      --danger: #d95d4b;
+      --ok: #58b368;
+      --border: rgba(247, 239, 226, 0.14);
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      --radius: 16px;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: radial-gradient(circle at 50% 0%, #2d221b 0%, var(--bg) 68%);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      overflow-x: hidden;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    .app {
+      max-width: 820px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: calc(92px + var(--safe-bottom));
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 25;
+      background: rgba(18, 15, 13, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: calc(10px + var(--safe-top)) 14px 8px;
+    }
+
+    .topbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      cursor: pointer;
+      min-height: 48px;
+    }
+
+    .brand-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(145deg, #f3c469, #b57720);
+      color: #19120c;
+      font-weight: 900;
+      font-size: 1.15rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(224, 164, 67, 0.35);
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 0.98rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      min-height: 48px;
+      min-width: 48px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .icon-btn:active { transform: scale(0.97); }
+
+    .progress-wrap {
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), #f5d187);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .main {
+      flex: 1;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .start-shell {
+      background: linear-gradient(155deg, #382a20 0%, #1c1612 100%);
+      border: 1px solid rgba(224, 164, 67, 0.4);
+      border-radius: 22px;
+      padding: 22px 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent-soft);
+      color: #f6cb7b;
+      border: 1px solid rgba(224, 164, 67, 0.38);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      width: fit-content;
+    }
+
+    h1, h2, h3, p { margin: 0; }
+    h1 { font-size: 1.62rem; line-height: 1.18; }
+    h2 { font-size: 1.18rem; margin-bottom: 6px; }
+    h3 { font-size: 1.02rem; margin-bottom: 6px; }
+
+    .muted {
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+
+    .story-copy {
+      font-size: 0.96rem;
+      line-height: 1.55;
+      color: #f5ecde;
+      margin-top: 8px;
+    }
+
+    .mode-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .mode-btn {
+      min-height: 60px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      padding: 10px 12px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 2px;
+    }
+
+    .mode-btn.active {
+      border-color: var(--accent);
+      background: rgba(224, 164, 67, 0.18);
+      box-shadow: 0 0 0 2px rgba(224, 164, 67, 0.25);
+    }
+
+    .mode-title {
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: var(--ink);
+    }
+
+    .mode-desc {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .chapter-stepper {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+
+    .chapter-stepper::-webkit-scrollbar { display: none; }
+
+    .step-chip {
+      min-height: 48px;
+      flex-shrink: 0;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .step-chip.active {
+      background: var(--accent);
+      color: #19130d;
+      border-color: transparent;
+    }
+
+    .step-chip.done {
+      border-color: rgba(88, 179, 104, 0.55);
+      color: #9be4a7;
+    }
+
+    .scene-frame {
+      position: relative;
+      width: 100%;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(247, 239, 226, 0.18);
+      background: #17120f;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+    }
+
+    .scene-frame svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .hotspot-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .hotspot-btn {
+      min-height: 48px;
+      padding: 8px 13px;
+      border-radius: 12px;
+      border: 1px solid rgba(224, 164, 67, 0.45);
+      background: rgba(224, 164, 67, 0.14);
+      color: #f8d99a;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hotspot-btn.found {
+      border-color: rgba(88, 179, 104, 0.55);
+      background: rgba(88, 179, 104, 0.16);
+      color: #a6ebb1;
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .btn {
+      min-height: 48px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--accent); color: #19130d; border-color: transparent; }
+    .btn-teal { background: var(--accent-2); color: #0e1d1a; border-color: transparent; }
+    .btn-danger { background: var(--danger); color: #fff; border-color: transparent; }
+    .btn-sm { min-height: 48px; padding: 8px 12px; font-size: 0.84rem; border-radius: 10px; }
+
+    .filter-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .filter-btn {
+      min-height: 48px;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      border-radius: 12px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--accent);
+      color: #19130d;
+      border-color: transparent;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(132px, 1fr));
+      gap: 10px;
+    }
+
+    .tile {
+      min-height: 48px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .tile.selected {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(224, 164, 67, 0.3);
+    }
+
+    .clue-row {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .clue-row.found { border-color: rgba(88, 179, 104, 0.45); }
+    .clue-row.locked { opacity: 0.72; }
+
+    .clue-head {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .clue-thumb {
+      width: 78px;
+      flex-shrink: 0;
+    }
+
+    .art-box {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #181310;
+      border: 1px solid var(--border);
+    }
+
+    .art-box svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .tag-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--muted);
+    }
+    .tag.ok { background: rgba(88, 179, 104, 0.22); color: #a6ebb1; }
+    .tag.warn { background: rgba(224, 164, 67, 0.22); color: #f6cb7b; }
+
+    .statement {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .statement.active { border-color: var(--accent); }
+    .statement.broken { border-color: var(--ok); background: rgba(88, 179, 104, 0.14); }
+
+    .shake-flash { animation: shakeFlash 0.55s ease; }
+    @keyframes shakeFlash {
+      0% { transform: translateX(0); box-shadow: 0 0 0 0 rgba(224, 164, 67, 0.9); }
+      18% { transform: translateX(-8px); box-shadow: 0 0 24px rgba(224, 164, 67, 0.8); }
+      36% { transform: translateX(8px); }
+      54% { transform: translateX(-6px); }
+      72% { transform: translateX(6px); }
+      100% { transform: translateX(0); box-shadow: 0 0 0 0 rgba(88, 179, 104, 0); }
+    }
+
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field label { font-size: 0.82rem; color: var(--muted); font-weight: 700; }
+    .field select, .field textarea {
+      min-height: 48px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 12px;
+      outline: none;
+    }
+
+    .field textarea {
+      resize: vertical;
+      line-height: 1.48;
+      width: 100%;
+    }
+
+    .notes-textarea {
+      min-height: 136px !important;
+      background: #18130f !important;
+      border: 1px solid rgba(224, 164, 67, 0.35) !important;
+    }
+
+    .clue-note-input {
+      min-height: 48px;
+      width: 100%;
+      background: #18130f;
+      border: 1px solid rgba(247, 239, 226, 0.18);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.86rem;
+      outline: none;
+    }
+
+    .clue-note-input:focus, .notes-textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(224, 164, 67, 0.22);
+    }
+
+    .note-snippet {
+      background: #18130f;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent-2);
+      border-radius: 0 12px 12px 0;
+      padding: 10px 12px;
+      font-size: 0.86rem;
+      line-height: 1.45;
+      color: var(--ink);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .quote-box {
+      border-left: 3px solid var(--accent);
+      background: rgba(224, 164, 67, 0.08);
+      padding: 10px 12px;
+      border-radius: 0 12px 12px 0;
+      margin-top: 10px;
+      font-size: 0.92rem;
+      line-height: 1.48;
+      color: #f8e9cb;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(86px + var(--safe-bottom));
+      transform: translateX(-50%);
+      z-index: 60;
+      background: #100d0b;
+      color: var(--ink);
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      box-shadow: var(--shadow);
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 35;
+      background: rgba(18, 15, 13, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 6px 6px calc(6px + var(--safe-bottom));
+      gap: 4px;
+    }
+
+    .nav-btn {
+      min-height: 48px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 6px 2px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-btn.active {
+      color: #19130d;
+      background: var(--accent);
+      border-color: transparent;
+    }
+  </style>
+</head>
+<body>
+  <div class="app" id="app"></div>
+
+  <script>
+    (function () {
+      const NOTES_KEY = "ashcombe_detective_notes_v2";
+      const TAB_ORDER = ["story", "rooms", "suspects", "notes", "accuse"];
+
+      const CHARACTERS = {
+        edmund: {
+          id: "edmund",
+          name: "Edmund Ashcombe",
+          role: "Estate Owner",
+          bio: "Wealthy, stubborn, sixty-eight. Reviewing missing village restoration funds tonight.",
+          dinnerNote: "Announced he will name the person behind the missing funds tomorrow morning."
+        },
+        daniel: {
+          id: "daniel",
+          name: "Daniel Ashcombe",
+          role: "Nephew",
+          bio: "Charming gambler with serious debts, hoping Edmund would sell the estate early.",
+          dinnerNote: "Looked rattled when Edmund mentioned tomorrow's announcement. Had a note of hand."
+        },
+        victor: {
+          id: "victor",
+          name: "Victor Hale",
+          role: "Project Partner",
+          bio: "Ruthless businessman in a sharp dark blue suit managing the restoration project.",
+          dinnerNote: "Stopped eating at Edmund's warning. Later overheard whispering on his phone."
+        },
+        margaret: {
+          id: "margaret",
+          name: "Margaret Bell",
+          role: "Housekeeper",
+          bio: "26 years at Ashcombe Hall. Knows every room, key drawer, and household routine.",
+          dinnerNote: "Brought Edmund's cocoa at 9:20 PM and passed someone in the hall at 9:50 PM."
+        },
+        sophie: {
+          id: "sophie",
+          name: "Sophie Grant",
+          role: "Journalist",
+          bio: "Curious, observant reporter invited to write about the estate.",
+          dinnerNote: "Spotted gleaming silver fox-head cufflinks under the dining candles."
+        },
+        thomas: {
+          id: "thomas",
+          name: "Thomas Reed",
+          role: "Solicitor",
+          bio: "Handled the estate's legal affairs for 15 years. Wears a dark green wool jacket.",
+          dinnerNote: "Wears unusual silver fox-head cufflinks and has a bandage beneath his right cuff."
+        },
+        ward: {
+          id: "ward",
+          name: "Inspector Helen Ward",
+          role: "Lead Detective",
+          bio: "Calm, experienced investigator who prefers physical facts to dramatic speeches.",
+          dinnerNote: "Arrived at 7:00 AM with Sergeant Lewis to examine the locked study."
+        }
+      };
+
+      const SUSPECT_IDS = ["daniel", "victor", "margaret", "sophie", "thomas"];
+
+      const ROOMS = {
+        dining: { id: "dining", name: "Dining Hall", vibe: "Chandelier, long mahogany table, candles" },
+        library: { id: "library", name: "Library", vibe: "Tall bookshelves, ladder, key drawer" },
+        conservatory: { id: "conservatory", name: "Conservatory", vibe: "Arched glass, moonlight, palms, phone" },
+        study: { id: "study", name: "Study", vibe: "Desk, overturned chair, 9:05 brass clock" },
+        bedroom: { id: "bedroom", name: "Bedroom & Grate", vibe: "Wardrobe folder, glowing fireplace grate" }
+      };
+
+      const WEAPONS = ["Bronze Letter Opener", "Heavy Brass Candlestick", "Fireplace Poker"];
+      const TIME_SLOTS = ["Before 9:15 PM", "9:20 – 9:45 PM", "After 9:50 PM"];
+      const MOTIVES = ["Embezzlement Cover-Up", "Gambling Debt", "Blackmail & Secrets"];
+
+      const BOOK_CASE = {
+        mode: "book",
+        culprit: "thomas",
+        weapon: "Bronze Letter Opener",
+        room: "study",
+        timeSlot: "9:20 – 9:45 PM",
+        motive: "Embezzlement Cover-Up"
+      };
+
+      const CLUE_CATALOG = {
+        fox_note: {
+          id: "fox_note",
+          title: "Dinner Observation: Fox Cufflinks",
+          room: "dining",
+          art: "cufflink",
+          summary: "At dinner, Sophie noticed silver fox-head cufflinks gleaming on Thomas's cuffs."
+        },
+        daniel_note: {
+          id: "daniel_note",
+          title: "Daniel's 'Paid' Note of Hand",
+          room: "library",
+          art: "cocoa",
+          summary: "Found in Edmund's breast pocket: 'Paid. Let the boy sweat until morning.'"
+        },
+        phone_note: {
+          id: "phone_note",
+          title: "Conservatory Call Log",
+          room: "conservatory",
+          art: "phone",
+          summary: "Victor whispered: 'I need until Monday. If he announces it tomorrow, we're finished.'"
+        },
+        cocoa_timeline: {
+          id: "cocoa_timeline",
+          title: "9:20 PM Cocoa Visit",
+          room: "library",
+          art: "cocoa",
+          summary: "Margaret brought Edmund's cocoa at 9:20 PM — he was alive and writing."
+        },
+        hall_cuff: {
+          id: "hall_cuff",
+          title: "9:50 PM Stained Cuff Sighting",
+          room: "study",
+          art: "linen",
+          summary: "Margaret saw a guest leaving the study at 9:50 PM with a dark stain above a bandaged hand."
+        },
+        clock_905: {
+          id: "clock_905",
+          title: "Stopped Brass Clock (9:05)",
+          room: "study",
+          art: "clock",
+          summary: "Clock stopped at 9:05 with a fresh scratch on its casing — impossible if Edmund was alive at 9:20."
+        },
+        letter_opener: {
+          id: "letter_opener",
+          title: "Wiped Bronze Letter Opener",
+          room: "study",
+          art: "knife",
+          summary: "Blood on the handle, yet only Victor's prints remain — someone wiped it before he touched it."
+        },
+        blue_cloth: {
+          id: "blue_cloth",
+          title: "Blue Jacket Lining Scrap",
+          room: "study",
+          art: "cloth",
+          summary: "Torn dark blue lining caught beside the desk, matching Victor's jacket tear."
+        },
+        linen_scrap: {
+          id: "linen_scrap",
+          title: "Torn White Linen Scrap ('T.R.')",
+          room: "study",
+          art: "linen",
+          summary: "Tiny corner of white linen stitched with part of an initial, beside the desk."
+        },
+        cufflink_fox: {
+          id: "cufflink_fox",
+          title: "Fox-Head Silver Cufflink",
+          room: "study",
+          art: "cufflink",
+          summary: "Found beneath Edmund's hand. Matches the missing right cufflink from dinner."
+        },
+        green_wool: {
+          id: "green_wool",
+          title: "Dark Green Wool Fibers",
+          room: "study",
+          art: "wool",
+          summary: "Microscopic dark green wool fibers caught beneath Edmund's fingernails."
+        },
+        door_key: {
+          id: "door_key",
+          title: "Missing Connecting-Door Key",
+          room: "bedroom",
+          art: "key",
+          summary: "Library drawer was empty; the key turned up in a leather wardrobe folder with forged papers."
+        },
+        charred_book: {
+          id: "charred_book",
+          title: "Charred Notebook & Handkerchief",
+          room: "bedroom",
+          art: "notebook",
+          summary: "Burned black notebook cover and bloodstained handkerchief with a torn corner in the grate."
+        }
+      };
+
+      const CULPRIT_PROFILES = {
+        daniel: {
+          clueIds: ["fox_note", "daniel_note", "phone_note", "cocoa_timeline", "clock_905", "letter_opener", "blue_cloth", "linen_scrap", "door_key"],
+          statements: {
+            daniel: [
+              { id: "d1", text: "I left the library right after arguing and never touched the study desk.", clueId: "daniel_note", pressLine: "The 'Paid' note shows Edmund had already settled Daniel's debt — yet someone tried to hide the ledger.", confession: "A torn scrap and key trail tie Daniel back toward the study after all!" },
+              { id: "d2", text: "I know nothing about the connecting-door key or the wiped weapon.", clueId: "door_key", pressLine: "The connecting-door key turned up with hidden papers upstairs.", confession: "Daniel's alibi collapses once the missing key is matched to the lock scratch." }
+            ],
+            victor: [
+              { id: "v1", text: "I argued with Edmund near nine, then found him already dead after ten.", clueId: "blue_cloth", pressLine: "Victor's blue lining matches the snag beside the desk.", confession: "Victor admits moving the blade when checking for a pulse." }
+            ],
+            thomas: [
+              { id: "t1", text: "My legal files were in order; I didn't tamper with the study.", clueId: "clock_905", pressLine: "The scratched 9:05 clock points to staged misdirection.", confession: "Thomas confirms the timeline was altered after the 9:20 cocoa visit." }
+            ],
+            margaret: [
+              { id: "m1", text: "Edmund was alive drinking his cocoa at 9:20 PM.", clueId: "cocoa_timeline", pressLine: "Margaret's visit rules out a natural 9:05 stop.", confession: "She heard footsteps heading toward the study." }
+            ],
+            sophie: [
+              { id: "s1", text: "Everyone at dinner had a reason to dread tomorrow's audit.", clueId: "phone_note", pressLine: "Sophie's notes capture the tension in the conservatory.", confession: "She recalls seeing a hurried shadow near the stairs." }
+            ]
+          }
+        },
+        victor: {
+          clueIds: ["fox_note", "daniel_note", "phone_note", "cocoa_timeline", "hall_cuff", "clock_905", "letter_opener", "blue_cloth", "door_key"],
+          statements: {
+            victor: [
+              { id: "v1", text: "I only entered the study after ten — I never struggled with Edmund.", clueId: "blue_cloth", pressLine: "Torn blue lining from Victor's jacket was caught right beside the desk.", confession: "Victor's story unravels against the physical tear and wiped weapon." },
+              { id: "v2", text: "My phone call had nothing to do with hiding missing funds.", clueId: "phone_note", pressLine: "Sophie heard him begging for 'until Monday' before the announcement.", confession: "Facing the audit and the torn cloth, Victor's defense breaks." }
+            ],
+            thomas: [
+              { id: "t1", text: "I wore my fox cufflinks at dinner and kept my accounts straight.", clueId: "fox_note", pressLine: "Thomas's records check out better than Victor's rushed call.", confession: "Thomas points out Victor had the sharpest immediate panic." }
+            ],
+            daniel: [
+              { id: "d1", text: "Edmund already marked my note 'Paid' — I wasn't the one panicking.", clueId: "daniel_note", pressLine: "The pocket note clears up Daniel's debt.", confession: "Daniel insists Victor was the one cornered." }
+            ],
+            margaret: [
+              { id: "m1", text: "Edmund was alive at 9:20 PM when I brought his cocoa.", clueId: "cocoa_timeline", pressLine: "The 9:05 clock cannot be trusted.", confession: "Margaret confirms the study door was still quiet at 9:20." }
+            ],
+            sophie: [
+              { id: "s1", text: "Victor looked terrified when I interrupted his call.", clueId: "phone_note", pressLine: "Her conservatory observation backs the call log.", confession: "Sophie notes his jacket already looked rumpled." }
+            ]
+          }
+        },
+        margaret: {
+          clueIds: ["fox_note", "daniel_note", "phone_note", "cocoa_timeline", "hall_cuff", "clock_905", "letter_opener", "door_key", "charred_book"],
+          statements: {
+            margaret: [
+              { id: "m1", text: "After 9:20 PM I went straight to bed and never touched the key drawer.", clueId: "door_key", pressLine: "Only someone who knew the 26-year routine could slip the key away.", confession: "The missing connecting-door key and grate evidence contradict Margaret's alibi!" },
+              { id: "m2", text: "I had no reason to burn anything in the upstairs grate.", clueId: "charred_book", pressLine: "Charred ledger fragments sat in the grate.", confession: "Margaret admits trying to erase a secret tied to the household." }
+            ],
+            victor: [
+              { id: "v1", text: "I found Edmund dead and left in panic.", clueId: "phone_note", pressLine: "Victor's call confirms his dread over the audit.", confession: "He insists he didn't strike the blow." }
+            ],
+            thomas: [
+              { id: "t1", text: "The brass clock was moved to mislead the inquest.", clueId: "clock_905", pressLine: "The scratch on the casing is unmistakable.", confession: "Thomas agrees the 9:05 stop is a false trail." }
+            ],
+            daniel: [
+              { id: "d1", text: "My note of hand was marked 'Paid'.", clueId: "daniel_note", pressLine: "Edmund's pocket note checks out.", confession: "Daniel's motive fades." }
+            ],
+            sophie: [
+              { id: "s1", text: "Margaret knew every lock and routine in Ashcombe Hall.", clueId: "hall_cuff", pressLine: "The hallway timing matches someone familiar with the stairs.", confession: "Sophie notes how quickly Margaret reached the study." }
+            ]
+          }
+        },
+        sophie: {
+          clueIds: ["fox_note", "daniel_note", "phone_note", "cocoa_timeline", "hall_cuff", "clock_905", "letter_opener", "linen_scrap", "charred_book"],
+          statements: {
+            sophie: [
+              { id: "s1", text: "I was only writing notes for my article — I never entered the study.", clueId: "linen_scrap", pressLine: "A torn linen scrap near the desk raises questions about who staged the scene.", confession: "Sophie's claim of staying out of the study falters against the recovered scrap." },
+              { id: "s2", text: "I didn't hide or burn any documents from Edmund's desk.", clueId: "charred_book", pressLine: "The charred notebook cover points to someone desperate for a scoop or cover-up.", confession: "Cornered by the grate findings, Sophie admits snooping too far." }
+            ],
+            victor: [
+              { id: "v1", text: "Sophie caught me on the phone in the conservatory.", clueId: "phone_note", pressLine: "Victor confirms her presence near the glasshouse.", confession: "He says she asked sharp questions about the accounts." }
+            ],
+            thomas: [
+              { id: "t1", text: "My fox cufflinks drew Sophie's attention at dinner.", clueId: "fox_note", pressLine: "The dinner exchange is confirmed.", confession: "Thomas notes she pressed everyone for quotes." }
+            ],
+            daniel: [
+              { id: "d1", text: "Edmund had marked my note 'Paid'.", clueId: "daniel_note", pressLine: "Daniel's debt wasn't the trigger.", confession: "He backs up the pocket note." }
+            ],
+            margaret: [
+              { id: "m1", text: "Edmund was alive at 9:20 PM.", clueId: "cocoa_timeline", pressLine: "The 9:05 clock is contradicted by cocoa.", confession: "Margaret confirms the timeline." }
+            ]
+          }
+        },
+        thomas: {
+          clueIds: ["fox_note", "daniel_note", "phone_note", "cocoa_timeline", "hall_cuff", "clock_905", "letter_opener", "blue_cloth", "linen_scrap", "cufflink_fox", "green_wool", "door_key", "charred_book"],
+          statements: {
+            thomas: [
+              { id: "t1", text: "My hand injury is just a harmless paper cut from an ambitious document.", clueId: "linen_scrap", pressLine: "Beneath the bandage is a deep cut — and a torn linen corner lay by the desk.", confession: "The torn white linen with stitched initials matches the bloodstained handkerchief in Thomas's grate!" },
+              { id: "t2", text: "I stayed in my room after dinner. I never entered the study or touched the clock.", clueId: "cufflink_fox", pressLine: "Margaret saw a stained cuff at 9:50 PM, and the connecting-door key vanished from the library.", confession: "The silver fox-head cufflink under Edmund's hand — plus dark green wool fibers under his nails — shatters Thomas's alibi!" }
+            ],
+            victor: [
+              { id: "v1", text: "I argued with Edmund near nine, then returned after ten and found him already dead.", clueId: "blue_cloth", pressLine: "His blue lining tore beside the desk, and blood transferred when he checked for a pulse.", confession: "Victor admits lying out of fear — his prints are on the wiped blade only because he moved it." },
+              { id: "v2", text: "I pleaded for until Monday on the phone because someone else routed the larger transfers.", clueId: "phone_note", pressLine: "Sophie overheard him panicking about the audit, not plotting murder.", confession: "He made unauthorized transfers, but insists the false paperwork was signed by someone else." }
+            ],
+            daniel: [
+              { id: "d1", text: "Uncle Edmund was going to expose my gambling debts and ruin me tomorrow morning.", clueId: "daniel_note", pressLine: "Daniel confronted Edmund in the library, yet Edmund's pocket held a surprise.", confession: "Edmund had written 'Paid. Let the boy sweat until morning' across Daniel's note of hand." }
+            ],
+            margaret: [
+              { id: "m1", text: "Mr. Ashcombe was alive drinking his cocoa at 9:20 PM — I swear it.", clueId: "clock_905", pressLine: "If Edmund was alive at 9:20, the brass clock could not have stopped naturally at 9:05.", confession: "The clock hands were deliberately moved backward to match Victor's earlier argument!" }
+            ],
+            sophie: [
+              { id: "s1", text: "Solicitors don't usually wear fox-head cufflinks — I noticed them gleam at dinner.", clueId: "fox_note", pressLine: "Her dinner note ties the distinctive cufflinks directly to a single guest.", confession: "Sophie confirms both cufflinks were intact at dinner before the struggle in the study." }
+            ]
+          }
+        }
+      };
+
+      const CHAPTERS = [
+        {
+          id: 1,
+          label: "Ch. 1",
+          title: "Chapter 1: The Last Dinner",
+          subtitle: "Meet Edmund Ashcombe & his five weekend guests",
+          roomArt: "dining",
+          text: "Ashcombe Hall glowed beneath its chandelier. Edmund raised his glass and warned that considerable money had vanished from the village restoration project — and tomorrow morning he would name the person responsible.",
+          quote: "\"Someone has been treating my money like their own. I think everyone should be interested.\"",
+          clueIds: ["fox_note"],
+          mode: "observe"
+        },
+        {
+          id: 2,
+          label: "Ch. 2",
+          title: "Chapter 2: Five Secrets",
+          subtitle: "Library, Conservatory & the 9:20 / 9:50 Hallway sightings",
+          roomArt: "conservatory",
+          text: "After dinner, Daniel confronted Edmund in the library over his gambling debt. Later, Sophie overheard Victor whispering on his phone in the conservatory. Margaret brought Edmund's cocoa at 9:20 PM — and saw someone leaving the study at 9:50 PM.",
+          quote: "\"I need until Monday,\" Victor whispered. \"If he announces it tomorrow, we're finished.\"",
+          clueIds: ["daniel_note", "phone_note", "cocoa_timeline", "hall_cuff"],
+          mode: "collect"
+        },
+        {
+          id: 3,
+          label: "Ch. 3",
+          title: "Chapter 3: The Body",
+          subtitle: "The Study at 7:00 AM — Tap to inspect crime-scene hotspots",
+          roomArt: "study",
+          text: "At seven in the morning, Margaret screamed. Edmund lay beside his mahogany desk beneath an overturned chair. A bronze letter opener rested on the carpet, and the brass clock on the mantelpiece had stopped at 9:05.",
+          quote: "\"Who owns this letter opener?\" Inspector Ward asked. \"Then why is it on the floor?\"",
+          clueIds: ["clock_905", "letter_opener", "blue_cloth", "linen_scrap"],
+          mode: "collect"
+        },
+        {
+          id: 4,
+          label: "Ch. 4–5",
+          title: "Chapters 4–5: Pick the Suspect",
+          subtitle: "Physical evidence points one way — look closer",
+          roomArt: "study",
+          text: "A torn jacket lining, bloodstains, and prints on the wiped blade complicate the morning inquest. Pick a suspect below to review their motives and test their alibis.",
+          quote: "\"Someone wiped the blade before the inquest,\" Inspector Ward murmured.",
+          clueIds: ["letter_opener", "blue_cloth"],
+          mode: "pick_suspect"
+        },
+        {
+          id: 5,
+          label: "Ch. 6–7",
+          title: "Chapters 6–7: Interrogate & Present",
+          subtitle: "Press statements & break contradictions",
+          roomArt: "library",
+          text: "Conflicting accounts emerge in the drawing room. Choose a suspect, press their claim, and present your collected cartoon evidence to expose contradictions.",
+          quote: "\"Check every alibi against the physical evidence from the struggle.\"",
+          clueIds: ["cufflink_fox", "green_wool"],
+          mode: "interrogate"
+        },
+        {
+          id: 6,
+          label: "Ch. 8–9",
+          title: "Chapters 8–9: The Wrong Time",
+          subtitle: "Bedroom & Grate — Key, charred notebook & scratched clock",
+          roomArt: "bedroom",
+          text: "Inspector Ward examined the scratched connecting door lock and searched the upstairs bedrooms. Inside the grate lay a charred black notebook cover and a torn bloodstained handkerchief. Compare the 9:05 clock with Margaret's 9:20 cocoa visit.",
+          quote: "\"The hands were moved backward to create a false timeline.\"",
+          clueIds: ["door_key", "charred_book"],
+          mode: "collect"
+        },
+        {
+          id: 7,
+          label: "Ch. 10–11",
+          title: "Chapters 10–11: Final Confrontation",
+          subtitle: "Name the Culprit, Weapon, Time Slot & Motive",
+          roomArt: "study",
+          text: "Every piece of physical evidence is on the table. Review your Notes tab if needed, then deliver Inspector Ward's final verdict.",
+          quote: "\"Facts settle what speeches never can.\"",
+          clueIds: [],
+          mode: "accuse"
+        }
+      ];
+
+      const notesMemory = { book: { caseNotes: "", clueNotes: {} }, random: { caseNotes: "", clueNotes: {} } };
+
+      function loadNotes(mode) {
+        const key = mode === "random" ? "random" : "book";
+        try {
+          const raw = localStorage.getItem(NOTES_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && parsed[key]) {
+              return {
+                caseNotes: typeof parsed[key].caseNotes === "string" ? parsed[key].caseNotes : "",
+                clueNotes: parsed[key].clueNotes && typeof parsed[key].clueNotes === "object" ? { ...parsed[key].clueNotes } : {}
+              };
+            }
+          }
+        } catch (e) {}
+        return { caseNotes: notesMemory[key].caseNotes || "", clueNotes: { ...(notesMemory[key].clueNotes || {}) } };
+      }
+
+      function saveNotes(mode, caseNotes, clueNotes) {
+        const key = mode === "random" ? "random" : "book";
+        const payload = { caseNotes: String(caseNotes || ""), clueNotes: { ...(clueNotes || {}) } };
+        notesMemory[key] = payload;
+        try {
+          const raw = localStorage.getItem(NOTES_KEY);
+          const parsed = raw ? JSON.parse(raw) : {};
+          parsed[key] = payload;
+          localStorage.setItem(NOTES_KEY, JSON.stringify(parsed));
+        } catch (e) {}
+      }
+
+      function createRandomizedCase() {
+        const culprit = SUSPECT_IDS[Math.floor(Math.random() * SUSPECT_IDS.length)];
+        const weapon = WEAPONS[Math.floor(Math.random() * WEAPONS.length)];
+        const timeSlot = TIME_SLOTS[Math.floor(Math.random() * TIME_SLOTS.length)];
+        const motive = MOTIVES[Math.floor(Math.random() * MOTIVES.length)];
+        return {
+          mode: "random",
+          culprit,
+          weapon,
+          room: "study",
+          timeSlot,
+          motive
+        };
+      }
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function getActiveClues(caseObj) {
+        const profile = CULPRIT_PROFILES[caseObj.culprit] || CULPRIT_PROFILES.thomas;
+        return profile.clueIds.map((id) => CLUE_CATALOG[id]).filter(Boolean);
+      }
+
+      function getActiveStatements(caseObj) {
+        const profile = CULPRIT_PROFILES[caseObj.culprit] || CULPRIT_PROFILES.thomas;
+        return profile.statements;
+      }
+
+      // Safe Web Audio API SFX
+      const SFX = (() => {
+        let ctx = null;
+        function ensure() {
+          if (state.muted) return null;
+          try {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return null;
+            if (!ctx) ctx = new AC();
+            if (ctx.state === "suspended") ctx.resume().catch(() => {});
+            return ctx;
+          } catch (e) {
+            return null;
+          }
+        }
+        function tone(freq, dur, type = "sine", delay = 0) {
+          const c = ensure();
+          if (!c) return;
+          try {
+            const now = c.currentTime + delay;
+            const osc = c.createOscillator();
+            const gain = c.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, now);
+            gain.gain.setValueAtTime(0.065, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+            osc.connect(gain);
+            gain.connect(c.destination);
+            osc.start(now);
+            osc.stop(now + dur);
+          } catch (e) {}
+        }
+        return {
+          tap: () => tone(520, 0.06, "triangle"),
+          clue: () => { tone(659, 0.09, "sine", 0); tone(880, 0.14, "sine", 0.08); },
+          breakHit: () => { tone(210, 0.16, "sawtooth", 0); tone(587, 0.24, "triangle", 0.11); },
+          verdictOk: () => { tone(523, 0.16, "triangle", 0); tone(659, 0.16, "triangle", 0.13); tone(784, 0.34, "triangle", 0.26); },
+          verdictNo: () => { tone(220, 0.24, "sawtooth", 0); tone(165, 0.36, "sawtooth", 0.2); }
+        };
+      })();
+
+      function renderPortrait(charId) {
+        const cfg = {
+          edmund: { bg1: "#3c2a1f", bg2: "#1b130f", hair: "#d4d8df", skin: "#f0c3a6", suit: "#4a3326", lapel: "#6b4a36", tie: "#c99238", detail: "mustache" },
+          daniel: { bg1: "#24364a", bg2: "#141d26", hair: "#6f442a", skin: "#f4cbb0", suit: "#2e4866", lapel: "#3e5f85", tie: "#8fc2ea", detail: "smirk" },
+          victor: { bg1: "#1f2b45", bg2: "#121826", hair: "#242228", skin: "#eabf9f", suit: "#1c2f59", lapel: "#2c4680", tie: "#b53c3c", detail: "stern" },
+          margaret: { bg1: "#2a3830", bg2: "#161f1a", hair: "#9e9a93", skin: "#f1c8ad", suit: "#3f574b", lapel: "#f2ebe0", tie: "#d6cab8", detail: "apron" },
+          sophie: { bg1: "#452330", bg2: "#211117", hair: "#a84627", skin: "#f6d1b8", suit: "#6e2e42", lapel: "#8f3d56", tie: "#f2c185", detail: "pad" },
+          thomas: { bg1: "#1e362a", bg2: "#101e17", hair: "#5a5652", skin: "#efd0b8", suit: "#1f4a37", lapel: "#2c664d", tie: "#d8dce0", detail: "glasses" },
+          ward: { bg1: "#3b3228", bg2: "#1b1713", hair: "#4a382b", skin: "#eec3a5", suit: "#8b6d4e", lapel: "#a88765", tie: "#2f3942", detail: "coat" }
+        }[charId] || { bg1: "#2a221d", bg2: "#17120f", hair: "#555", skin: "#f0c8ad", suit: "#3a3a3a", lapel: "#555", tie: "#e0a443", detail: "" };
+
+        const brow = charId === "victor" || charId === "edmund"
+          ? `<path d="M82 40 L96 44 M104 44 L118 40" stroke="#18120e" stroke-width="2.6" stroke-linecap="round"/>`
+          : `<path d="M82 40 Q90 36 96 40 M104 40 Q110 36 118 40" stroke="#18120e" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+        const extra =
+          cfg.detail === "mustache"
+            ? `<path d="M87 55 Q100 50 113 55 Q106 60 100 57 Q94 60 87 55 Z" fill="#d4d8df" stroke="#18120e" stroke-width="1.5"/>`
+          : cfg.detail === "glasses"
+            ? `<rect x="83" y="42" width="14" height="10" rx="3" fill="rgba(255,255,255,0.12)" stroke="#e6c477" stroke-width="2"/><rect x="103" y="42" width="14" height="10" rx="3" fill="rgba(255,255,255,0.12)" stroke="#e6c477" stroke-width="2"/><line x1="97" y1="47" x2="103" y2="47" stroke="#e6c477" stroke-width="2"/>`
+          : cfg.detail === "apron"
+            ? `<path d="M78 86 L122 86 L126 125 L74 125 Z" fill="#f3ede4" stroke="#18120e" stroke-width="1.8"/>`
+          : cfg.detail === "pad"
+            ? `<rect x="132" y="96" width="24" height="28" rx="3" fill="#f5e6c8" stroke="#18120e" stroke-width="2" transform="rotate(-10 144 110)"/>`
+          : "";
+
+        return `
+          <svg viewBox="0 0 200 125" aria-hidden="true">
+            <rect width="200" height="125" fill="${cfg.bg1}"/>
+            <ellipse cx="100" cy="48" rx="52" ry="42" fill="rgba(224,164,67,0.12)"/>
+            <path d="M52 125 Q58 76 100 76 Q142 76 148 125 Z" fill="${cfg.suit}" stroke="#140f0c" stroke-width="2.5"/>
+            <polygon points="100,77 82,92 92,125 100,104 108,125 118,92" fill="${cfg.lapel}" stroke="#140f0c" stroke-width="1.5"/>
+            <polygon points="100,79 94,95 100,115 106,95" fill="${cfg.tie}"/>
+            <rect x="91" y="62" width="18" height="18" rx="6" fill="${cfg.skin}" stroke="#140f0c" stroke-width="1.8"/>
+            <circle cx="100" cy="44" r="23" fill="${cfg.skin}" stroke="#140f0c" stroke-width="2.5"/>
+            <path d="M77 41 Q100 12 123 41 Q116 26 100 26 Q84 26 77 41 Z" fill="${cfg.hair}" stroke="#140f0c" stroke-width="1.8"/>
+            ${brow}
+            <circle cx="90" cy="47" r="2.7" fill="#18120e"/>
+            <circle cx="110" cy="47" r="2.7" fill="#18120e"/>
+            <circle cx="91" cy="46" r="0.9" fill="#ffffff"/>
+            <circle cx="111" cy="46" r="0.9" fill="#ffffff"/>
+            <path d="M93 57 Q100 ${cfg.detail === "smirk" ? "63" : "60"} 107 ${cfg.detail === "smirk" ? "55" : "57"}" fill="none" stroke="#18120e" stroke-width="2.2" stroke-linecap="round"/>
+            ${extra}
+          </svg>
+        `;
+      }
+
+      function renderRoomArt(roomId) {
+        const scenes = {
+          dining: `
+            <svg viewBox="0 0 600 260" aria-hidden="true">
+              <rect width="600" height="260" fill="#2c1b15"/>
+              <rect x="60" y="34" width="110" height="120" rx="8" fill="#1c2735" stroke="#5b3d28" stroke-width="6"/>
+              <rect x="430" y="34" width="110" height="120" rx="8" fill="#1c2735" stroke="#5b3d28" stroke-width="6"/>
+              <line x1="300" y1="0" x2="300" y2="48" stroke="#d19d45" stroke-width="5"/>
+              <path d="M225 56 Q300 76 375 56" fill="none" stroke="#e0a443" stroke-width="6"/>
+              <circle cx="242" cy="48" r="6" fill="#fff0b5"/><circle cx="300" cy="52" r="7" fill="#fff0b5"/><circle cx="358" cy="48" r="6" fill="#fff0b5"/>
+              <polygon points="85,172 515,172 565,248 35,248" fill="#5e3622" stroke="#18100c" stroke-width="4"/>
+              <rect x="200" y="160" width="8" height="26" fill="#f7efe2"/><circle cx="204" cy="154" r="5" fill="#ffd26a"/>
+              <rect x="392" y="160" width="8" height="26" fill="#f7efe2"/><circle cx="396" cy="154" r="5" fill="#ffd26a"/>
+              <ellipse cx="300" cy="196" rx="34" ry="11" fill="#e8dfd2" stroke="#18100c" stroke-width="2"/>
+            </svg>`,
+          library: `
+            <svg viewBox="0 0 600 260" aria-hidden="true">
+              <rect width="600" height="260" fill="#251a13"/>
+              <rect x="30" y="24" width="540" height="168" rx="6" fill="#2a1c14" stroke="#61422a" stroke-width="5"/>
+              <g fill="#754132"><rect x="46" y="42" width="18" height="44"/><rect x="68" y="48" width="14" height="38"/><rect x="120" y="42" width="22" height="44"/><rect x="260" y="42" width="16" height="44"/></g>
+              <g fill="#2e5446"><rect x="86" y="40" width="18" height="46"/><rect x="148" y="46" width="18" height="40"/><rect x="282" y="44" width="20" height="42"/></g>
+              <g fill="#c9953c"><rect x="108" y="44" width="10" height="42"/><rect x="242" y="46" width="14" height="40"/><rect x="306" y="40" width="16" height="46"/></g>
+              <rect x="38" y="88" width="524" height="8" fill="#5e3e26"/>
+              <rect x="38" y="142" width="524" height="8" fill="#5e3e26"/>
+              <rect x="410" y="18" width="52" height="190" fill="none" stroke="#c79550" stroke-width="5"/>
+              <rect x="160" y="198" width="280" height="42" rx="6" fill="#6b442a" stroke="#18100c" stroke-width="3"/>
+            </svg>`,
+          conservatory: `
+            <svg viewBox="0 0 600 260" aria-hidden="true">
+              <rect width="600" height="260" fill="#172c34"/>
+              <circle cx="485" cy="64" r="34" fill="#f2e6c2" opacity="0.9"/>
+              <path d="M40 240 L40 96 Q300 10 560 96 L560 240 Z" fill="rgba(78,168,155,0.14)" stroke="#95bcb4" stroke-width="5"/>
+              <line x1="180" y1="54" x2="180" y2="240" stroke="#95bcb4" stroke-width="3"/>
+              <line x1="300" y1="32" x2="300" y2="240" stroke="#95bcb4" stroke-width="3"/>
+              <line x1="420" y1="54" x2="420" y2="240" stroke="#95bcb4" stroke-width="3"/>
+              <path d="M120 240 Q120 140 165 128 M470 240 Q470 146 512 132" stroke="#4ea877" stroke-width="10" fill="none" stroke-linecap="round"/>
+              <rect x="260" y="182" width="80" height="58" rx="6" fill="#403229" stroke="#18120e" stroke-width="3"/>
+            </svg>`,
+          study: `
+            <svg viewBox="0 0 600 260" aria-hidden="true">
+              <rect width="600" height="260" fill="#271d16"/>
+              <rect x="44" y="54" width="110" height="168" rx="4" fill="#2c1d14" stroke="#634129" stroke-width="5"/>
+              <circle cx="300" cy="64" r="30" fill="#e6c477" stroke="#5c4014" stroke-width="5"/>
+              <circle cx="300" cy="64" r="23" fill="#fcf5e6"/>
+              <line x1="300" y1="64" x2="300" y2="46" stroke="#18120e" stroke-width="3.5" stroke-linecap="round"/>
+              <line x1="300" y1="64" x2="313" y2="64" stroke="#b93829" stroke-width="3" stroke-linecap="round"/>
+              <rect x="192" y="168" width="216" height="62" rx="6" fill="#6b4228" stroke="#160f0b" stroke-width="4"/>
+              <polygon points="435,228 498,176 520,210 455,244" fill="#4a2e1d" stroke="#160f0b" stroke-width="3"/>
+              <text x="300" y="108" text-anchor="middle" fill="#f6cb7b" font-size="13" font-weight="800">9:05</text>
+            </svg>`,
+          bedroom: `
+            <svg viewBox="0 0 600 260" aria-hidden="true">
+              <rect width="600" height="260" fill="#211a18"/>
+              <rect x="58" y="42" width="150" height="190" rx="6" fill="#473024" stroke="#1a120e" stroke-width="4"/>
+              <rect x="290" y="88" width="220" height="142" rx="6" fill="#3a2f2a" stroke="#1a120e" stroke-width="4"/>
+              <rect x="336" y="132" width="128" height="98" rx="4" fill="#181210"/>
+              <path d="M362 230 Q400 156 438 230 Z" fill="#d95d4b" opacity="0.82"/>
+            </svg>`
+        };
+        return scenes[roomId] || scenes.study;
+      }
+
+      function renderClueArt(kind) {
+        const map = {
+          clock: `<svg viewBox="0 0 200 125"><rect width="200" height="125" fill="#241c17"/><circle cx="100" cy="58" r="38" fill="#e6c477" stroke="#5e4319" stroke-width="5"/><circle cx="100" cy="58" r="29" fill="#fbf4e4"/><line x1="100" y1="58" x2="100" y2="35" stroke="#1b1612" stroke-width="4" stroke-linecap="round"/><line x1="100" y1="58" x2="115" y2="58" stroke="#b93829" stroke-width="3.5" stroke-linecap="round"/><text x="100" y="114" text-anchor="middle" fill="#f6cb7b" font-size="13" font-weight="800">9:05</text></svg>`,
+          knife: `<svg viewBox="0 0 200 125"><rect width="200" height="125" fill="#231b17"/><rect x="28" y="56" width="44" height="14" rx="5" fill="#8b5a2b" stroke="#160f0b" stroke-width="2.5"/><polygon points="72,53 176,63 72,73" fill="#d3a24c" stroke="#160f0b" stroke-width="2.5"/></svg>`,
+          linen: `<svg viewBox="0 0 200 125"><rect width="200" height="125" fill="#241e1b"/><polygon points="52,28 148,22 156,98 44,94" fill="#f5efe6" stroke="#18120e" stroke-width="2.5"/><text x="100" y="68" text-anchor="middle" fill="#8b3a3a" font-size="22" font-weight="900">T.R.</text></svg>`,
+          cufflink: `<svg viewBox="0 0 200 125"><rect width="200" height="125" fill="#1d2224"/><polygon points="100,20 138,58 122,102 78,102 62,58" fill="#dce4ec" stroke="#14181a" stroke-width="3"/><circle cx="87" cy="58" r="4.5" fill="#18120e"/><circle cx="113" cy="58" r="4.5" fill="#18120e"/><polygon points="92,76 108,76 100,92" fill="#18120e"/></svg>`,
+          wool: `<svg viewBox="0 0 200 125"><rect width="200" height="125" fill="#18211c"/><circle cx="100" cy="62" r="44" fill="#24332b" stroke="#e0a443" stroke-width="4"/><path d="M70 72 Q95 32 118 68 T136 56" fill="none" stroke="#3ea870" stroke-width="7" stroke-linecap="round"/></svg>`,
+          cloth: `<svg viewBox="0 0 200 125"><rect width="200" height="125" fill="#19202b"/><rect x="44" y="26" width="112" height="72" rx="10" fill="#274782" stroke="#111722" stroke-width="3"/><path d="M122 26 L136 52 L156 44" fill="none" stroke="#f7efe2" stroke-width="3.2"/></svg>`,
+          cocoa: `<svg viewBox="0 0 200 125"><rect width="200" height="125" fill="#251d18"/><rect x="44" y="48" width="60" height="46" rx="10" fill="#f3eadc" stroke="#18120e" stroke-width="3"/><ellipse cx="74" cy="52" rx="25" ry="6" fill="#5e3621"/><rect x="118" y="28" width="52" height="68" rx="4" fill="#fbf4e4" stroke="#18120e" stroke-width="2"/><text x="144" y="66" text-anchor="middle" fill="#8c2e24" font-size="12" font-weight="900">PAID</text></svg>`,
+          key: `<svg viewBox="0 0 200 125"><rect width="200" height="125" fill="#251f18"/><circle cx="62" cy="62" r="21" fill="none" stroke="#e0a443" stroke-width="7"/><rect x="83" y="58" width="80" height="8" fill="#e0a443"/><rect x="134" y="66" width="8" height="18" fill="#e0a443"/></svg>`,
+          notebook: `<svg viewBox="0 0 200 125"><rect width="200" height="125" fill="#1a1513"/><rect x="52" y="22" width="96" height="82" rx="6" fill="#2d2624" stroke="#c96b38" stroke-width="3"/><path d="M58 28 L142 98 M142 28 L58 98" stroke="#d95d4b" stroke-width="3"/></svg>`,
+          phone: `<svg viewBox="0 0 200 125"><rect width="200" height="125" fill="#182422"/><rect x="74" y="18" width="52" height="88" rx="10" fill="#2d403d" stroke="#9cc5bc" stroke-width="3"/><circle cx="100" cy="95" r="4" fill="#9cc5bc"/></svg>`
+        };
+        return map[kind] || map.clock;
+      }
+
+      const state = {
+        screen: "start", // start | play
+        selectedMode: "book", // book | random
+        caseData: BOOK_CASE,
+        tab: "story", // story | rooms | suspects | notes | accuse
+        chapterIdx: 0,
+        muted: false,
+        toast: "",
+        discovered: [],
+        pressed: {},
+        broken: [],
+        lastBrokenId: null,
+        selectedRoom: "study",
+        selectedSuspect: "victor",
+        selectedClueForPress: null,
+        notesFilter: "all", // all | found | missing
+        caseNotes: "",
+        clueNotes: {},
+        accuse: { culprit: "victor", weapon: "Bronze Letter Opener", timeSlot: "9:20 – 9:45 PM", motive: "Embezzlement Cover-Up" },
+        verdict: null
+      };
+
+      function showToast(msg) {
+        state.toast = msg;
+        render();
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => { state.toast = ""; render(); }, 2300);
+      }
+
+      function startGame() {
+        state.caseData = state.selectedMode === "random" ? createRandomizedCase() : { ...BOOK_CASE };
+        const saved = loadNotes(state.caseData.mode);
+        state.caseNotes = saved.caseNotes;
+        state.clueNotes = saved.clueNotes;
+        state.notesFilter = "all";
+        state.chapterIdx = 0;
+        state.discovered = [];
+        state.pressed = {};
+        state.broken = [];
+        state.lastBrokenId = null;
+        state.selectedRoom = "study";
+        state.selectedSuspect = "victor";
+        state.selectedClueForPress = null;
+        state.verdict = null;
+        state.screen = "play";
+        state.tab = "story";
+        SFX.clue();
+        showToast(state.caseData.mode === "random" ? "Randomized case begun — Chapter 1" : "Book Storyline begun — Chapter 1");
+      }
+
+      function render() {
+        const root = document.getElementById("app");
+        const clues = getActiveClues(state.caseData);
+        const statements = getActiveStatements(state.caseData);
+        const ch = CHAPTERS[state.chapterIdx] || CHAPTERS[0];
+        const pct = Math.round(((state.chapterIdx + 1) / CHAPTERS.length) * 100);
+
+        let bodyHtml = "";
+        if (state.screen === "start") {
+          bodyHtml = `
+            <section class="start-shell">
+              <div class="pill">Inspector Helen Ward • Detective Mode</div>
+              <h1>The Last Guest at Ashcombe Hall</h1>
+              <p class="muted">Choose how you want to investigate the manor, then step straight into Chapter 1.</p>
+              <div class="scene-frame">${renderRoomArt("dining")}</div>
+              <div class="mode-toggle" role="group" aria-label="Case mode">
+                <button type="button" class="mode-btn ${state.selectedMode === "book" ? "active" : ""}" data-action="select-mode" data-mode="book">
+                  <span class="mode-title">Book Storyline</span>
+                  <span class="mode-desc">Revised Ashcombe Hall mystery</span>
+                </button>
+                <button type="button" class="mode-btn ${state.selectedMode === "random" ? "active" : ""}" data-action="select-mode" data-mode="random">
+                  <span class="mode-title">Randomized Case</span>
+                  <span class="mode-desc">Fresh suspect, weapon & motive</span>
+                </button>
+              </div>
+              <button type="button" class="btn btn-primary" data-action="start-game">Start</button>
+            </section>
+          `;
+        } else if (state.tab === "story") {
+          const chClues = (ch.clueIds || []).map((id) => CLUE_CATALOG[id]).filter(Boolean);
+          const interHtml = ch.mode === "observe" ? `
+            <div class="grid-3" style="margin-top:12px;">
+              ${["edmund", ...SUSPECT_IDS].map((id) => `
+                <div class="tile" data-action="observe-guest" data-guest="${id}">
+                  <div class="art-box">${renderPortrait(id)}</div>
+                  <strong>${CHARACTERS[id].name.split(" ")[0]}</strong>
+                  <span class="muted" style="font-size:0.74rem;">${CHARACTERS[id].role}</span>
+                </div>
+              `).join("")}
+            </div>` : ch.mode === "pick_suspect" ? `
+            <div class="btn-row">
+              ${SUSPECT_IDS.map((id) => `<button class="btn ${state.selectedSuspect === id ? "btn-primary" : ""}" data-action="pick-and-go" data-suspect="${id}">Question ${CHARACTERS[id].name.split(" ")[0]}</button>`).join("")}
+            </div>` : ch.mode === "interrogate" ? `
+            <div class="btn-row">
+              <button class="btn btn-primary" data-action="tab" data-tab="suspects">Open Interrogation</button>
+              <button class="btn btn-teal" data-action="tab" data-tab="notes">Open Notes</button>
+            </div>` : ch.mode === "accuse" ? `
+            <div class="btn-row">
+              <button class="btn btn-teal" data-action="tab" data-tab="notes">Review Notes & Clues</button>
+              <button class="btn btn-danger" data-action="tab" data-tab="accuse">Deliver Verdict</button>
+            </div>` : "";
+
+          bodyHtml = `
+            <div class="chapter-stepper">
+              ${CHAPTERS.map((c, idx) => `<button class="step-chip ${idx === state.chapterIdx ? "active" : idx < state.chapterIdx ? "done" : ""}" data-action="go-chapter" data-idx="${idx}">${c.label}</button>`).join("")}
+            </div>
+            <section class="card">
+              <div class="pill">${ch.subtitle}</div>
+              <h2>${ch.title}</h2>
+              <div class="scene-frame" style="margin-top:10px;">${renderRoomArt(ch.roomArt)}</div>
+              <p class="story-copy">${ch.text}</p>
+              <div class="quote-box">${ch.quote}</div>
+              ${chClues.length ? `
+                <div class="hotspot-bar">
+                  ${chClues.map((c) => {
+                    const found = state.discovered.includes(c.id);
+                    return `<button class="hotspot-btn ${found ? "found" : ""}" data-action="collect-clue" data-clue="${c.id}">${found ? "✓" : "🔎"} ${c.title}</button>`;
+                  }).join("")}
+                </div>` : ""}
+              ${interHtml}
+              <div class="btn-row">
+                ${state.chapterIdx > 0 ? `<button class="btn" data-action="prev-chapter">← Previous</button>` : ""}
+                ${state.chapterIdx < CHAPTERS.length - 1 ? `<button class="btn btn-primary" data-action="next-chapter">Next Chapter →</button>` : `<button class="btn btn-danger" data-action="tab" data-tab="accuse">Go to Accuse →</button>`}
+              </div>
+            </section>
+          `;
+        } else if (state.tab === "rooms") {
+          const rm = ROOMS[state.selectedRoom] || ROOMS.study;
+          const roomClues = clues.filter((c) => c.room === rm.id);
+          bodyHtml = `
+            <section class="card">
+              <div class="tag-row" style="margin-bottom:8px;">
+                <span class="tag warn">${state.caseData.mode === "random" ? "Randomized Case" : "Book Storyline"}</span>
+                <span class="tag">${state.discovered.length}/${clues.length} Clues</span>
+                <span class="tag ok">${state.broken.length} Contradictions</span>
+              </div>
+              <h2>Explore Ashcombe Hall</h2>
+              <div class="grid-3" style="margin-top:8px;">
+                ${Object.values(ROOMS).map((r) => `
+                  <button class="tile ${r.id === rm.id ? "selected" : ""}" data-action="select-room" data-room="${r.id}">
+                    <div class="art-box">${renderRoomArt(r.id)}</div>
+                    <strong>${r.name}</strong>
+                  </button>
+                `).join("")}
+              </div>
+            </section>
+            <section class="card">
+              <h3>${rm.name} — Tap to Collect</h3>
+              <div class="grid-2" style="margin-top:10px;">
+                ${roomClues.length ? roomClues.map((c) => {
+                  const found = state.discovered.includes(c.id);
+                  return `
+                    <div class="tile ${found ? "selected" : ""}" data-action="collect-clue" data-clue="${c.id}">
+                      <div class="art-box">${renderClueArt(c.art)}</div>
+                      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                        <strong>${c.title}</strong>
+                        <span class="tag ${found ? "ok" : "warn"}">${found ? "Found" : "Tap"}</span>
+                      </div>
+                      <p class="muted" style="font-size:0.82rem;">${found ? c.summary : "Tap to inspect this evidence."}</p>
+                    </div>
+                  `;
+                }).join("") : `<p class="muted">No clues in this room for this case.</p>`}
+              </div>
+            </section>
+          `;
+        } else if (state.tab === "suspects") {
+          const chSuspect = CHARACTERS[state.selectedSuspect] || CHARACTERS.victor;
+          const list = statements[chSuspect.id] || [];
+          const foundClues = clues.filter((c) => state.discovered.includes(c.id));
+          const activeClue = state.selectedClueForPress || (foundClues[0] && foundClues[0].id) || "";
+          bodyHtml = `
+            <section class="card">
+              <h2>Interrogate Suspects</h2>
+              <div class="grid-3" style="margin-top:8px;">
+                ${SUSPECT_IDS.map((id) => `
+                  <button class="tile ${id === chSuspect.id ? "selected" : ""}" data-action="select-suspect" data-suspect="${id}">
+                    <div class="art-box">${renderPortrait(id)}</div>
+                    <strong>${CHARACTERS[id].name.split(" ")[0]}</strong>
+                  </button>
+                `).join("")}
+              </div>
+            </section>
+            <section class="card">
+              <div style="display:flex;gap:12px;align-items:center;margin-bottom:10px;">
+                <div style="width:110px;flex-shrink:0;"><div class="art-box">${renderPortrait(chSuspect.id)}</div></div>
+                <div>
+                  <h2>${chSuspect.name}</h2>
+                  <p class="muted">${chSuspect.bio}</p>
+                </div>
+              </div>
+              <div class="field" style="margin-bottom:12px;">
+                <label>Evidence Ready to Present</label>
+                <select id="present-clue-select">
+                  ${foundClues.length ? foundClues.map((c) => `<option value="${c.id}" ${activeClue === c.id ? "selected" : ""}>${c.title}</option>`).join("") : `<option value="">Collect clues in Story or Rooms first</option>`}
+                </select>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:10px;">
+                ${list.map((st) => {
+                  const isBroken = state.broken.includes(st.id);
+                  const isPressed = !!state.pressed[st.id];
+                  const flash = state.lastBrokenId === st.id ? "shake-flash" : "";
+                  return `
+                    <div class="statement ${isBroken ? "broken" : isPressed ? "active" : ""} ${flash}">
+                      <p style="font-size:0.94rem;line-height:1.45;">"${st.text}"</p>
+                      ${isPressed || isBroken ? `<p class="muted" style="font-size:0.84rem;">${isBroken ? st.confession : st.pressLine}</p>` : ""}
+                      <div class="tag-row">
+                        <button class="btn btn-sm" data-action="press-statement" data-st="${st.id}">Press</button>
+                        <button class="btn btn-sm btn-primary" data-action="present-clue" data-st="${st.id}" data-expected="${st.clueId}">Present Evidence</button>
+                        ${isBroken ? `<span class="tag ok">CONTRADICTION PROVEN</span>` : ""}
+                      </div>
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+            </section>
+          `;
+        } else if (state.tab === "notes") {
+          const foundCount = clues.filter((c) => state.discovered.includes(c.id)).length;
+          const missingCount = clues.length - foundCount;
+          const filteredClues = clues.filter((c) => {
+            const isFound = state.discovered.includes(c.id);
+            if (state.notesFilter === "found") return isFound;
+            if (state.notesFilter === "missing") return !isFound;
+            return true;
+          });
+          bodyHtml = `
+            <section class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                <div>
+                  <div class="pill" style="margin-bottom:6px;">Detective's Notebook</div>
+                  <h2>Case Notes & Scratchpad</h2>
+                </div>
+                <span class="tag ok" id="notes-save-badge">Auto-saved</span>
+              </div>
+              <p class="muted" style="margin-bottom:10px;">Track your timeline checks, alibis, and theories before making your accusation.</p>
+              <div class="field">
+                <label for="case-notes-input">Freeform Case Notes</label>
+                <textarea id="case-notes-input" class="notes-textarea" placeholder="Example: 9:20 cocoa proves Edmund was alive after the 9:05 clock stop. Who had a stained cuff at 9:50?">${escapeHtml(state.caseNotes)}</textarea>
+              </div>
+              <div class="btn-row">
+                <button class="btn btn-danger" data-action="tab" data-tab="accuse">Ready to Accuse →</button>
+                <button class="btn" data-action="clear-case-notes">Clear Notes</button>
+              </div>
+            </section>
+
+            <section class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                <h2>Clue Checklist</h2>
+                <div class="tag-row">
+                  <span class="tag ok">${foundCount} Found</span>
+                  <span class="tag warn">${missingCount} Missing</span>
+                </div>
+              </div>
+              <div class="filter-bar" role="group" aria-label="Filter clues">
+                <button class="filter-btn ${state.notesFilter === "all" ? "active" : ""}" data-action="set-notes-filter" data-filter="all">All (${clues.length})</button>
+                <button class="filter-btn ${state.notesFilter === "found" ? "active" : ""}" data-action="set-notes-filter" data-filter="found">Found (${foundCount})</button>
+                <button class="filter-btn ${state.notesFilter === "missing" ? "active" : ""}" data-action="set-notes-filter" data-filter="missing">Missing (${missingCount})</button>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:10px;margin-top:12px;">
+                ${filteredClues.length ? filteredClues.map((c) => {
+                  const found = state.discovered.includes(c.id);
+                  const roomName = ROOMS[c.room] ? ROOMS[c.room].name : c.room;
+                  const noteVal = state.clueNotes[c.id] || "";
+                  return `
+                    <div class="clue-row ${found ? "found" : "locked"}">
+                      <div class="clue-head">
+                        <div class="clue-thumb"><div class="art-box">${renderClueArt(c.art)}</div></div>
+                        <div style="flex:1;min-width:0;">
+                          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+                            <strong style="font-size:0.94rem;">${found ? c.title : "Locked Clue"}</strong>
+                            <span class="tag ${found ? "ok" : "warn"}">${found ? "Collected" : "Not Found"}</span>
+                          </div>
+                          <div class="tag-row" style="margin-top:5px;"><span class="tag">${roomName}</span></div>
+                          <p class="muted" style="font-size:0.82rem;margin-top:5px;">${found ? c.summary : `Search the ${roomName} or follow the Story tab to uncover this clue.`}</p>
+                        </div>
+                      </div>
+                      ${found ? `
+                        <input type="text" class="clue-note-input" data-clue-note="${c.id}" value="${escapeHtml(noteVal)}" placeholder="Jot a quick note on this clue..." />
+                      ` : `
+                        <div class="tag-row"><button class="btn btn-sm" data-action="jump-room" data-room="${c.room}">Go to ${roomName} →</button></div>
+                      `}
+                    </div>
+                  `;
+                }).join("") : `<p class="muted" style="text-align:center;padding:12px 0;">No clues match this filter yet.</p>`}
+              </div>
+            </section>
+          `;
+        } else {
+          const v = state.verdict;
+          const trimmedNotes = (state.caseNotes || "").trim();
+          const noteSnippet = trimmedNotes
+            ? (trimmedNotes.length > 220 ? trimmedNotes.slice(0, 220) + "…" : trimmedNotes)
+            : "No detective notes saved yet. Jot down your timeline or suspect theories before accusing.";
+          bodyHtml = `
+            <section class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+                <h3 style="margin:0;">Pre-Verdict Summary</h3>
+                <div class="tag-row">
+                  <span class="tag ok">${state.discovered.length}/${clues.length} Clues</span>
+                  <span class="tag warn">${state.broken.length} Contradictions</span>
+                </div>
+              </div>
+              <div class="note-snippet">${escapeHtml(noteSnippet)}</div>
+              <div class="btn-row" style="margin-top:10px;">
+                <button class="btn btn-teal" data-action="tab" data-tab="notes">Jump Back to Notes</button>
+              </div>
+            </section>
+
+            <section class="card">
+              <div style="display:flex;gap:12px;align-items:center;margin-bottom:10px;">
+                <div style="width:92px;flex-shrink:0;"><div class="art-box">${renderPortrait("ward")}</div></div>
+                <div>
+                  <h2>Inspector Ward's Verdict</h2>
+                  <p class="muted">Clues found: <strong>${state.discovered.length}/${clues.length}</strong> • Contradictions proven: <strong>${state.broken.length}</strong></p>
+                </div>
+              </div>
+              <div class="grid-2">
+                <div class="field"><label>Culprit</label><select id="accuse-culprit">${SUSPECT_IDS.map((id) => `<option value="${id}" ${state.accuse.culprit === id ? "selected" : ""}>${CHARACTERS[id].name}</option>`).join("")}</select></div>
+                <div class="field"><label>Weapon</label><select id="accuse-weapon">${WEAPONS.map((w) => `<option ${state.accuse.weapon === w ? "selected" : ""}>${w}</option>`).join("")}</select></div>
+                <div class="field"><label>Time Slot</label><select id="accuse-time">${TIME_SLOTS.map((t) => `<option ${state.accuse.timeSlot === t ? "selected" : ""}>${t}</option>`).join("")}</select></div>
+                <div class="field"><label>Motive</label><select id="accuse-motive">${MOTIVES.map((m) => `<option ${state.accuse.motive === m ? "selected" : ""}>${m}</option>`).join("")}</select></div>
+              </div>
+              <div class="btn-row">
+                <button class="btn btn-danger" data-action="submit-accuse">Deliver Verdict</button>
+              </div>
+            </section>
+            ${v ? `
+              <section class="card" style="border-color:${v.culpritMatch ? "var(--ok)" : "var(--danger)"};">
+                <h2>${v.culpritMatch ? "Case Solved!" : "Not Quite — Revisit the Evidence"}</h2>
+                <p class="story-copy">
+                  You accused <strong>${CHARACTERS[v.accused].name}</strong> (${v.score}/4 details matched).
+                  ${v.culpritMatch ? ` The culprit was <strong>${CHARACTERS[state.caseData.culprit].name}</strong>, using the <strong>${state.caseData.weapon}</strong> (${state.caseData.timeSlot}) for <strong>${state.caseData.motive}</strong>.` : " Compare Margaret's 9:20 cocoa visit against the 9:05 clock and check your Notes tab."}
+                </p>
+                <div class="btn-row">
+                  <button class="btn btn-primary" data-action="back-start">New Investigation</button>
+                </div>
+              </section>` : ""}
+          `;
+        }
+
+        const navHtml = state.screen === "play" ? `
+          <nav class="bottom-nav" aria-label="Game navigation">
+            <button class="nav-btn ${state.tab === "story" ? "active" : ""}" data-action="tab" data-tab="story">Story</button>
+            <button class="nav-btn ${state.tab === "rooms" ? "active" : ""}" data-action="tab" data-tab="rooms">Rooms</button>
+            <button class="nav-btn ${state.tab === "suspects" ? "active" : ""}" data-action="tab" data-tab="suspects">Suspects</button>
+            <button class="nav-btn ${state.tab === "notes" ? "active" : ""}" data-action="tab" data-tab="notes">Notes</button>
+            <button class="nav-btn ${state.tab === "accuse" ? "active" : ""}" data-action="tab" data-tab="accuse">Accuse</button>
+          </nav>` : "";
+
+        root.innerHTML = `
+          <header class="topbar">
+            <div class="topbar-row">
+              <div class="brand" data-action="back-start">
+                <div class="brand-badge">A</div>
+                <div>
+                  <div class="brand-title">Ashcombe Hall</div>
+                  <div class="brand-sub">${state.screen === "play" ? `${state.caseData.mode === "random" ? "Randomized" : "Book Storyline"} • ${state.discovered.length} clues` : "Detective Mystery"}</div>
+                </div>
+              </div>
+              <div class="top-actions">
+                <button class="icon-btn" data-action="toggle-mute">${state.muted ? "Muted" : "Sound"}</button>
+              </div>
+            </div>
+            ${state.screen === "play" ? `
+              <div class="progress-wrap">
+                <div class="progress-meta"><span>${ch.title}</span><span>${pct}%</span></div>
+                <div class="progress-track"><div class="progress-fill" style="width:${pct}%;"></div></div>
+              </div>` : ""}
+          </header>
+          <main class="main">${bodyHtml}</main>
+          ${navHtml}
+          ${state.toast ? `<div class="toast">${state.toast}</div>` : ""}
+        `;
+      }
+
+      document.addEventListener("input", (ev) => {
+        const target = ev.target;
+        if (!target) return;
+        if (target.id === "case-notes-input") {
+          state.caseNotes = target.value;
+          saveNotes(state.caseData.mode, state.caseNotes, state.clueNotes);
+          const badge = document.getElementById("notes-save-badge");
+          if (badge) badge.textContent = "Saved";
+        } else if (target.dataset && target.dataset.clueNote) {
+          state.clueNotes[target.dataset.clueNote] = target.value;
+          saveNotes(state.caseData.mode, state.caseNotes, state.clueNotes);
+          const badge = document.getElementById("notes-save-badge");
+          if (badge) badge.textContent = "Saved";
+        }
+      });
+
+      let touchStartX = 0;
+      let touchStartY = 0;
+      document.addEventListener("touchstart", (ev) => {
+        if (!ev.touches || !ev.touches.length) return;
+        touchStartX = ev.touches[0].clientX;
+        touchStartY = ev.touches[0].clientY;
+      }, { passive: true });
+
+      document.addEventListener("touchend", (ev) => {
+        if (state.screen !== "play" || !ev.changedTouches || !ev.changedTouches.length) return;
+        const activeTag = document.activeElement && document.activeElement.tagName;
+        if (activeTag === "TEXTAREA" || activeTag === "INPUT" || activeTag === "SELECT") return;
+        const dx = ev.changedTouches[0].clientX - touchStartX;
+        const dy = ev.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.6) {
+          const idx = TAB_ORDER.indexOf(state.tab);
+          const next = dx < 0 ? Math.min(TAB_ORDER.length - 1, idx + 1) : Math.max(0, idx - 1);
+          if (next !== idx) {
+            state.tab = TAB_ORDER[next];
+            SFX.tap();
+            render();
+          }
+        }
+      }, { passive: true });
+
+      document.addEventListener("click", (ev) => {
+        const el = ev.target.closest("[data-action]");
+        if (!el) return;
+        const action = el.dataset.action;
+
+        if (action === "toggle-mute") { state.muted = !state.muted; render(); return; }
+        SFX.tap();
+
+        if (action === "select-mode") { state.selectedMode = el.dataset.mode === "random" ? "random" : "book"; render(); return; }
+        if (action === "start-game") { startGame(); return; }
+        if (action === "back-start") { state.screen = "start"; state.verdict = null; render(); return; }
+
+        if (action === "go-chapter") { state.chapterIdx = Number(el.dataset.idx) || 0; render(); return; }
+        if (action === "prev-chapter") { state.chapterIdx = Math.max(0, state.chapterIdx - 1); render(); return; }
+        if (action === "next-chapter") { state.chapterIdx = Math.min(CHAPTERS.length - 1, state.chapterIdx + 1); SFX.clue(); render(); return; }
+
+        if (action === "observe-guest") {
+          const g = CHARACTERS[el.dataset.guest];
+          if (g) showToast(`${g.name}: ${g.dinnerNote}`);
+          return;
+        }
+
+        if (action === "pick-and-go") {
+          state.selectedSuspect = el.dataset.suspect;
+          state.tab = "suspects";
+          render();
+          return;
+        }
+
+        if (action === "set-notes-filter") { state.notesFilter = el.dataset.filter || "all"; render(); return; }
+
+        if (action === "clear-case-notes") {
+          state.caseNotes = "";
+          saveNotes(state.caseData.mode, state.caseNotes, state.clueNotes);
+          showToast("Case notes cleared.");
+          render();
+          return;
+        }
+
+        if (action === "jump-room") { state.selectedRoom = el.dataset.room || "study"; state.tab = "rooms"; render(); return; }
+        if (action === "tab") { state.tab = el.dataset.tab; render(); return; }
+        if (action === "select-room") { state.selectedRoom = el.dataset.room; render(); return; }
+        if (action === "select-suspect") { state.selectedSuspect = el.dataset.suspect; render(); return; }
+
+        if (action === "collect-clue") {
+          const cid = el.dataset.clue;
+          if (!CLUE_CATALOG[cid]) return;
+          if (!state.discovered.includes(cid)) {
+            state.discovered.push(cid);
+            state.selectedClueForPress = cid;
+            SFX.clue();
+            showToast(`Clue found: ${CLUE_CATALOG[cid].title}`);
+          } else {
+            state.selectedClueForPress = cid;
+            showToast(CLUE_CATALOG[cid].summary);
+          }
+          render();
+          return;
+        }
+
+        if (action === "press-statement") { state.pressed[el.dataset.st] = true; render(); return; }
+
+        if (action === "present-clue") {
+          const sid = el.dataset.st;
+          const expected = el.dataset.expected;
+          const chosen = document.getElementById("present-clue-select")?.value || state.selectedClueForPress;
+          if (!chosen) { showToast("Collect a clue in Story or Rooms first."); return; }
+          state.pressed[sid] = true;
+          if (chosen === expected || state.discovered.includes(expected)) {
+            if (!state.broken.includes(sid)) state.broken.push(sid);
+            state.lastBrokenId = sid;
+            SFX.breakHit();
+            showToast("Contradiction broken!");
+            render();
+            setTimeout(() => { state.lastBrokenId = null; render(); }, 600);
+          } else {
+            showToast("That evidence doesn't contradict this statement yet.");
+            render();
+          }
+          return;
+        }
+
+        if (action === "submit-accuse") {
+          const accused = document.getElementById("accuse-culprit")?.value || state.accuse.culprit;
+          const weapon = document.getElementById("accuse-weapon")?.value || state.accuse.weapon;
+          const timeSlot = document.getElementById("accuse-time")?.value || state.accuse.timeSlot;
+          const motive = document.getElementById("accuse-motive")?.value || state.accuse.motive;
+          state.accuse = { culprit: accused, weapon, timeSlot, motive };
+
+          const culpritMatch = accused === state.caseData.culprit;
+          let score = 0;
+          if (culpritMatch) score++;
+          if (weapon === state.caseData.weapon) score++;
+          if (timeSlot === state.caseData.timeSlot) score++;
+          if (motive === state.caseData.motive) score++;
+
+          state.verdict = { accused, culpritMatch, score };
+          if (culpritMatch) SFX.verdictOk();
+          else SFX.verdictNo();
+          render();
+        }
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
